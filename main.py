@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
+# import uvicorn
 from pydantic import BaseModel
 from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,8 +18,6 @@ app = FastAPI()
 
 origins = [
     "http://localhost:5173",
-    "https://resume-chatbot-liart.vercel.app",  
-    "https://www.resume-chatbot-liart.vercel.app", 
 ]
 
 
@@ -85,5 +84,7 @@ def health():
 
 
 if __name__ == "__main__":
+    import uvicorn
+
     port = int(os.environ.get("PORT", 10000))
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    uvicorn.run("main:app", host="127.0.0.1", port=port, reload=True)
